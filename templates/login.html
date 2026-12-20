@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <title>Admin Login</title>
+</head>
+<body>
+  <nav>
+    <a href="/students">View Students</a> |
+    <a href="/fees">Fee Records</a> |
+    <a href="/login">Admin Login</a>
+  </nav>
+  <h1>Admin Login</h1>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <p>{{ msg }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  <form method="post">
+    <label>Username: <input type="text" name="username" required></label><br>
+    <label>Password: <input type="password" name="password" required></label><br>
+    <button type="submit">Log In</button>
+  </form>
+</body>
+</html>

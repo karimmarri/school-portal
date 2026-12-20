@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Records</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Admit Student</a> |
+        <a href="/students">View Students</a> |
+        <a href="/fees">Fee Records</a>
+    </nav>
+
+    <h1>Fee Records</h1>
+
+    <form method="POST">
+        <label>Student:</label>
+        <select name="student_id" required>
+            {% for s in students %}
+                <option value="{{ s.id }}">{{ s.full_name }} ({{ s.class_grade }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Amount:</label>
+        <input type="number" name="amount" required>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Unpaid">Unpaid</option>
+            <option value="Paid">Paid</option>
+        </select>
+
+        <label>Paid Date:</label>
+        <input type="date" name="paid_date">
+
+        <button type="submit">Save Fee</button>
+    </form>
+
+    <h2>Student Fee Summary</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Total Billed</th>
+            <th>Total Paid</th>
+            <th>Balance Due</th>
+        </tr>
+        {% for row in fee_summary %}
+        <tr>
+            <td>{{ row.full_name }}</td>
+            <td>{{ row.class_grade }}</td>
+            <td>{{ row.total_billed }}</td>
+            <td>{{ row.total_paid }}</td>
+            <td>{{ row.total_due }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Fee Records</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid Date</th>
+        </tr>
+        {% for r in fee_records %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.full_name }}</td>
+            <td>{{ r.class_grade }}</td>
+            <td>{{ r.amount }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.paid_date or "-" }}</td>
+        </tr>
+        {% endfor %}

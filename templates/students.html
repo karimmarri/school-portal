@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Students</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+    nav { margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Admit Student</a> | <a href="/students">View Students</a>
+  </nav>
+  <h1>Admitted Students</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Class / Grade</th>
+        <th>Guardian Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in students %}
+      <tr>
+        <td>{{ row["id"] }}</td>
+        <td>{{ row["full_name"] }}</td>
+        <td>{{ row["class_grade"] }}</td>
+        <td>{{ row["guardian_phone"] }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">No students admitted yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

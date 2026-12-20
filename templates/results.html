@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <title>Exam Results</title>
+</head>
+<body>
+  <nav>
+    <a href="/students">View Students</a> |
+    <a href="/fees">Fee Records</a> |
+    <a href="/results">Exam Results</a> |
+    {% if is_admin %}
+      <a href="/">Admit Student</a> |
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Admin Login</a>
+    {% endif %}
+  </nav>
+
+  <h1>Exam Results</h1>
+
+  {% if is_admin %}
+    <h2>Add Result</h2>
+    <form method="post">
+      <label>Student:
+        <select name="student_id" required>
+          {% for s in students %}
+            <option value="{{ s.id }}">{{ s.full_name }} ({{ s.class_grade }})</option>
+          {% endfor %}
+        </select>
+      </label><br>
+      <label>Exam Name: <input type="text" name="exam_name" required></label><br>
+      <label>Subject: <input type="text" name="subject" required></label><br>
+      <label>Marks Obtained: <input type="number" step="0.01" name="marks_obtained" required></label><br>
+      <label>Total Marks: <input type="number" step="0.01" name="total_marks" required></label><br>
+      <button type="submit">Save Result</button>
+    </form>
+  {% endif %}
+
+  <h2>Published Results</h2>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Class</th>
+        <th>Exam</th>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in result_rows %}
+        <tr>
+          <td>{{ row.full_name }}</td>
+          <td>{{ row.class_grade }}</td>
+          <td>{{ row.exam_name }}</td>
+          <td>{{ row.subject }}</td>
+          <td>{{ row.marks_obtained }} / {{ row.total_marks }}</td>
+          <td>{{ row.updated_at }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6">No results recorded yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
